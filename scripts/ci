@@ -89,8 +89,8 @@ case "$cmd" in
     usage
     ;;
   template-update-lock)
-    echo "Updating flake.lock."
-    nix --extra-experimental-features 'nix-command flakes' flake update --flake "path:${repo_root}" "$@"
+    echo "Updating Tack pins."
+    nix --extra-experimental-features 'nix-command flakes' run "path:${repo_root}#tack" -- update "$@"
     ;;
   template-build-temp)
     echo "Building disposable template image."

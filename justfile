@@ -24,8 +24,8 @@ trace role=hostname: (build role "--show-trace")
 switch:
   scripts/nixos/switch-system "{{hostname}}"
 
-update:
-  nix flake update
+update *PINS:
+  nix run .#tack -- update {{PINS}}
 
 ci *ARGS:
   scripts/ci {{ARGS}}

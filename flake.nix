@@ -1,40 +1,7 @@
 {
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-
-    nix-darwin.url = "github:lnl7/nix-darwin";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
-
-    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
-    nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/7.0.11";
-    homebrew-core = { url = "github:homebrew/homebrew-core"; flake = false; };
-    homebrew-cask = { url = "github:homebrew/homebrew-cask"; flake = false; };
-    homebrew-bundle = { url = "github:homebrew/homebrew-bundle"; flake = false; };
-    homebrew-stablebox = { url = "github:stablebox/homebrew-tap"; flake = false; };
-
-    home-manager.url = "github:nix-community/home-manager";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs-darwin";
-
-    sops-nix.url = "github:Mic92/sops-nix";
-    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-
-    disko.url = "github:nix-community/disko";
-    disko.inputs.nixpkgs.follows = "nixpkgs";
-
-    nixos-anywhere.url = "github:nix-community/nixos-anywhere";
-    nixos-anywhere.inputs.nixpkgs.follows = "nixpkgs";
-
-    hcloud-upload-image.url = "github:apricote/hcloud-upload-image";
-    hcloud-upload-image.inputs.nixpkgs.follows = "nixpkgs-darwin";
-
-    # vscode-server.url = "github:nix-community/nixos-vscode-server";
-  };
-
-  outputs = { ... }@inputs:
-    with inputs;
+  outputs = { self, ... }@args:
     let
+      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; } // { inherit self; };
       inherit (self) outputs;
 
       stateVersion = "24.05";
@@ -79,6 +46,11 @@
       };
 
       packages = {
+        aarch64-darwin.tack = inputs.tack.packages.aarch64-darwin.default;
+        aarch64-linux.tack = inputs.tack.packages.aarch64-linux.default;
+        x86_64-darwin.tack = inputs.tack.packages.x86_64-darwin.default;
+        x86_64-linux.tack = inputs.tack.packages.x86_64-linux.default;
+
         aarch64-darwin.nixos-anywhere = inputs.nixos-anywhere.packages.aarch64-darwin.default;
         x86_64-darwin.nixos-anywhere = inputs.nixos-anywhere.packages.x86_64-darwin.default;
         x86_64-linux.nixos-anywhere = inputs.nixos-anywhere.packages.x86_64-linux.default;

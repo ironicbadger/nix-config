@@ -43,7 +43,8 @@
           nix-homebrew = {
             enable = true;
             # Keep version metadata aligned with the brew-src override.
-            package = inputs.nix-homebrew.inputs.brew-src // {
+            package = {
+              outPath = inputs.nix-homebrew.inputs.brew-src;
               name = "brew-7.0.11";
               version = "7.0.11";
             };

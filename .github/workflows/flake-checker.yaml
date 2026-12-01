@@ -1,5 +1,4 @@
-# https://github.com/wimpysworld/nix-config/blob/main/.github/workflows/flake-checker.yml
-name: Flake ❄️ Checker ✅
+name: Nix configuration checks
 
 on:
   push:
@@ -12,7 +11,7 @@ on:
 
 jobs:
   flake-checker:
-    name: Flake Checker
+    name: Evaluate NixOS systems
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
@@ -20,4 +19,9 @@ jobs:
           fetch-depth: 0
       - uses: DeterminateSystems/nix-installer-action@v4
       - uses: DeterminateSystems/magic-nix-cache-action@v2
-      - uses: DeterminateSystems/flake-checker-action@v5
+      - name: Evaluate pinned configurations
+        run: |
+          for host in forgejo proxmox-builder proxmox-template; do
+            nix eval --raw ".#nixosConfigurations.${host}.config.system.build.toplevel.drvPath"
+            echo
+          done

@@ -77,7 +77,7 @@ git_dirty=false
 if ! git diff --quiet -- . 2>/dev/null || ! git diff --cached --quiet -- . 2>/dev/null; then
   git_dirty=true
 fi
-lock_hash="$(shasum -a 256 flake.lock | awk '{ print substr($1, 1, 12) }')"
+lock_hash="$(shasum -a 256 .tack/pins.lock.json | awk '{ print substr($1, 1, 12) }')"
 build_date="$(date -u '+%Y%m%dT%H%M%SZ')"
 build_source="${TEMPLATE_BUILD_SOURCE:-manual}"
 description="infra-template target=${target} built=${build_date} rev=${git_rev} dirty=${git_dirty} lock=${lock_hash} source=${build_source} tests=${tests_state}"

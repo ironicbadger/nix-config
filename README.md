@@ -103,7 +103,8 @@ just build              # build the current host
 just switch             # switch the current host
 just build HOST         # build a specific host
 just trace HOST         # build with --show-trace
-just update             # update flake.lock
+just update             # update all Tack pins
+just update nixpkgs     # update one pin
 just gc                 # collect garbage
 ```
 
@@ -123,7 +124,8 @@ just install IP
 
 ## Layout
 
-- `flake.nix` - flake inputs and host definitions
+- `flake.nix` - flake entry point and host definitions
+- `.tack/pins.toml` and `.tack/pins.lock.json` - dependency declarations and locked sources
 - `hosts/common/` - shared Darwin and NixOS modules
 - `hosts/darwin/` - per-Mac overrides
 - `hosts/nixos/` - NixOS host configs

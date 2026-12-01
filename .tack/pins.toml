@@ -1,0 +1,64 @@
+# Update pins with just update [PIN ...].
+
+[tack]
+recomposable = true
+
+[inputs.brew-src]
+url = "github:Homebrew/brew/7.0.11"
+type = "fetch"
+
+[inputs.disko]
+url = "github:nix-community/disko"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.hcloud-upload-image]
+url = "github:apricote/hcloud-upload-image"
+follows = { nixpkgs = "nixpkgs-darwin" }
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+follows = { nixpkgs = "nixpkgs-darwin" }
+
+[inputs.homebrew-bundle]
+url = "github:homebrew/homebrew-bundle"
+type = "fetch"
+
+[inputs.homebrew-cask]
+url = "github:homebrew/homebrew-cask"
+type = "fetch"
+
+[inputs.homebrew-core]
+url = "github:homebrew/homebrew-core"
+type = "fetch"
+
+[inputs.homebrew-stablebox]
+url = "github:stablebox/homebrew-tap"
+type = "fetch"
+
+[inputs.nix-darwin]
+url = "github:lnl7/nix-darwin"
+follows = { nixpkgs = "nixpkgs-darwin" }
+
+[inputs.nix-homebrew]
+url = "github:zhaofengli/nix-homebrew"
+follows = { brew-src = "brew-src" }
+
+[inputs.nixos-anywhere]
+url = "github:nix-community/nixos-anywhere"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-26.05"
+
+[inputs.nixpkgs-darwin]
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+
+[inputs.nixpkgs-unstable]
+url = "github:nixos/nixpkgs/nixos-unstable"
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.tack]
+url = "github:manic-systems/tack/673997981720feebb3870645932b6cfe6657db9f"
