@@ -1,6 +1,6 @@
 {
   "$declared": {
-    "brew-src": "github:Homebrew/brew/7.0.11",
+    "brew-src": "github:Homebrew/brew/7.0.18",
     "disko": "github:nix-community/disko",
     "hcloud-upload-image": "github:apricote/hcloud-upload-image",
     "home-manager": "github:nix-community/home-manager",
@@ -21,9 +21,13 @@
     "type": "github",
     "owner": "Homebrew",
     "repo": "brew",
-    "rev": "c6069d2a943b71b0a90d91fc1ac93cb9c1634dcc",
-    "narHash": "sha256-8mCor0DDjNhi+0e+FllfqiMABujBl+/RxYW+wgMpcto=",
-    "lastModified": 1793000687,
+    "rev": "17fbd1a26be5a232c38ce78383adb3dd67c6eb13",
+    "narHash": "sha256-G1xg6CcLvXs8MnPe27lZZ2kedrJ9UNT4Nwrboc94lI4=",
+    "lastModified": 1795980314,
+    "archive": {
+      "hash": "sha256-FnCU0Re1jmC6Js0B63xwrUmjbDYNIkxNX34jkgTrGxc=",
+      "outHash": "sha256-uyEbUhb6n5hHgxhJgPEfrG7qjxIeKsK1EHMNIMyzKqQ="
+    },
     "public": true
   },
   "disko": {

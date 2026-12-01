@@ -45,8 +45,8 @@
             # Keep version metadata aligned with the brew-src override.
             package = {
               outPath = inputs.nix-homebrew.inputs.brew-src;
-              name = "brew-7.0.11";
-              version = "7.0.11";
+              name = "brew-7.0.18";
+              version = "7.0.18";
             };
             enableRosetta = true;
             autoMigrate = true;

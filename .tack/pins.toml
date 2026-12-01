@@ -4,7 +4,7 @@
 recomposable = true
 
 [inputs.brew-src]
-url = "github:Homebrew/brew/7.0.11"
+url = "github:Homebrew/brew/7.0.18"
 type = "fetch"
 
 [inputs.disko]
