@@ -44,6 +44,7 @@ in
     pkgs.comma
     pkgs.hcloud
     pkgs.just
+    inputs.tack.packages.${system}.default
     pkgs.lima
     pkgs.nix
     pkgs.nodejs
@@ -260,6 +261,15 @@ in
   };
 
   system.defaults.CustomUserPreferences = {
+      # Ghostty delegates to Sparkle when auto-update is unset.
+      "com.mitchellh.ghostty" = {
+        SUEnableAutomaticChecks = true;
+        SUAutomaticallyUpdate = true;
+      };
+      "com.raycast.macos" = {
+        # On launch, move Raycast from its default Option-Space to Command-Space.
+        ReplaceDefaultLauncher = true;
+      };
       "com.apple.finder" = {
         ShowExternalHardDrivesOnDesktop = true;
         ShowHardDrivesOnDesktop = false;
@@ -365,11 +375,17 @@ in
         echo "warning: could not write Safari SuppressSearchSuggestions; continuing" >&2
       fi
 
-      # Disable the macOS 26 "Show Spotlight search" Command-Space shortcut.
-      # -dict-add changes only hotkey 60 and preserves the other shortcuts.
+      # Nextcloud's container may be protected from the app running the switch.
+      for key in SUEnableAutomaticChecks SUAutomaticallyUpdate; do
+        if ! user_defaults write com.nextcloud.desktopclient "$key" -bool true 2>/dev/null; then
+          echo "warning: could not write Nextcloud $key; continuing" >&2
+        fi
+      done
+
+      # Disable Spotlight search so Raycast can register Command-Space.
+      # -dict-add changes only Spotlight's hotkey (64).
       if ! user_defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys \
-        -dict-add 60 \
-        '{ enabled = 0; value = { parameters = (32, 49, 262144); type = standard; }; }' \
+        -dict-add 64 '{ enabled = 0; }' \
         2>/dev/null; then
         echo "warning: could not disable the Spotlight Command-Space shortcut; continuing" >&2
       fi

@@ -12,24 +12,23 @@ in
     settings = lib.mapAttrs (_: lib.mkDefault) {
       theme = "nord";
       font-family = "BerkeleyMono Nerd Font";
-      font-size = 18;
+      font-size = 14;
 
-      window-width = 122;
-      window-height = 30;
-      window-padding-x = 6;
-      window-padding-y = 6;
+      window-width = 132;
+      window-height = 36;
+      window-padding-x = 3;
+      window-padding-y = 3;
       window-padding-balance = true;
 
-      macos-option-as-alt = true;
-      macos-titlebar-style = "native";
-      macos-icon = "custom-style";
-      macos-icon-ghost-color = "white";
-      macos-icon-screen-color = "black";
+      #macos-option-as-alt = true;
+      #macos-titlebar-style = "native";
+      #macos-icon = "custom-style";
+      #macos-icon-ghost-color = "white";
+      #macos-icon-screen-color = "black";
 
       clipboard-paste-protection = false;
       mouse-hide-while-typing = true;
       shell-integration = "zsh";
-      auto-update = "off";
     };
   };
 

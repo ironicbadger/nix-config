@@ -62,16 +62,14 @@ default; `NIX_CONFIG_REPO_DIR` and `NIX_CONFIG_REPO_URL` can override that.
 
 The Darwin configuration disables Spotlight's Command-Space shortcut and sets
 Desktop & Dock > Click wallpaper to show desktop to "Only in Stage Manager."
-After the first switch, two macOS-protected settings still require one-time
-manual approval:
+Raycast takes over Command-Space the next time it launches with its default
+Option-Space hotkey. If Raycast already has a custom hotkey, set Command-Space
+in Raycast Settings > General > Raycast Hotkey.
 
-1. Open Raycast Settings > General and record Command-Space as the Raycast
-   Hotkey. Raycast v2 stores settings in an encrypted database, so this cannot
-   be written safely with `defaults`.
-2. Open System Settings > Privacy & Security > Full Disk Access and add/enable
-   Terminal, Ghostty, and Visual Studio Code. Apple requires explicit user
-   approval on an unmanaged Mac; silent grants require an MDM-delivered PPPC
-   profile.
+After the first switch, open System Settings > Privacy & Security > Full Disk
+Access and add or enable Terminal, Ghostty, and Visual Studio Code. Apple
+requires explicit user approval on an unmanaged Mac. Silent grants require an
+MDM-delivered PPPC profile.
 
 ## Common Commands
 

@@ -1,0 +1,31 @@
+// Run with osascript -l JavaScript as the desktop user.
+ObjC.import("Foundation");
+
+function run(argv) {
+    const [path, mode] = argv;
+    const snapshot = $.NSDictionary.dictionaryWithContentsOfFile(path);
+    if (!ObjC.unwrap(snapshot)) throw new Error("Cannot read menu-bar preferences: " + path);
+
+    const pending = [];
+    for (const domain of ObjC.deepUnwrap(snapshot.allKeys)) {
+        const defaults = $.NSUserDefaults.alloc.initWithSuiteName(domain);
+        const desired = snapshot.objectForKey(domain);
+        const keys = ObjC.deepUnwrap(desired.allKeys).filter(key =>
+            !desired.objectForKey(key).isEqual(defaults.objectForKey(key)));
+        if (keys.length) pending.push({domain, defaults, desired, keys});
+    }
+    if (!pending.length) return "Menu-bar preferences match.";
+    if (mode === "--check") {
+        throw new Error("Preference differences: " +
+            pending.map(change => change.domain + " [" + change.keys.join(", ") + "]").join(", "));
+    }
+
+    // Leave the GUI apps running. Each owns its menu items and helper processes.
+    for (const {domain, defaults, desired, keys} of pending) {
+        for (const key of keys) {
+            defaults.setObjectForKey(desired.objectForKey(key), key);
+        }
+        if (!defaults.synchronize) throw new Error("Could not save " + domain);
+    }
+    return "Applied menu-bar preferences.";
+}
