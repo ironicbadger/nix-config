@@ -254,6 +254,8 @@ in
     # System Settings > Desktop & Dock > Click wallpaper to show desktop:
     # "Only in Stage Manager"
     WindowManager.EnableStandardClickToShowDesktop = false;
+    controlcenter.BatteryShowPercentage =
+      lib.mkIf (builtins.elem config.networking.hostName [ "aquilo" "nauvis" ]) true;
     menuExtraClock = {
       Show24Hour = true;
       ShowAMPM = false;
