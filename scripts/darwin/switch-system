@@ -7,7 +7,11 @@ scripts/darwin/build-system "$host"
 echo "switching to new config for ${host}"
 sudo "./result-darwin-${host}/sw/bin/darwin-rebuild" switch --flake ".#${host}"
 
-# Apply this user's layout after activation, inside their own GUI session.
-if [[ "$host" == "aquilo" && "$(id -un)" == "alex" ]]; then
-  /usr/bin/osascript -l JavaScript scripts/darwin/apply-menu-bar.js data/menu-bar/aquilo.plist
+# Share Aquilo's layout with Nauvis after activation, inside the user's GUI session.
+if [[ ( "$host" == "aquilo" || "$host" == "nauvis" ) && "$(id -un)" == "alex" ]]; then
+  menu_bar_args=(data/menu-bar/aquilo.plist)
+  if [[ "$host" == "nauvis" ]]; then
+    menu_bar_args+=(--show-sensors)
+  fi
+  /usr/bin/osascript -l JavaScript scripts/darwin/apply-menu-bar.js "${menu_bar_args[@]}"
 fi

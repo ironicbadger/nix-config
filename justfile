@@ -1,6 +1,6 @@
 default: switch
 
-hostname := `hostname | cut -d "." -f 1`
+hostname := if os() == "macos" { `/usr/sbin/scutil --get LocalHostName` } else { `hostname | cut -d "." -f 1` }
 
 [macos]
 build role=hostname flags="":
