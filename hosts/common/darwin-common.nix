@@ -384,11 +384,22 @@ in
         fi
       done
 
-      # Disable Spotlight search so Raycast can register Command-Space.
+      # Use a plist boolean so macOS honors the disabled shortcut at login.
       # -dict-add changes only Spotlight's hotkey (64).
-      if ! user_defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys \
-        -dict-add 64 '{ enabled = 0; }' \
-        2>/dev/null; then
+      spotlight_hotkey='<dict>
+        <key>enabled</key><false/>
+        <key>value</key><dict>
+          <key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array>
+          <key>type</key><string>standard</string>
+        </dict>
+      </dict>'
+      if user_defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys \
+        -dict-add 64 "$spotlight_hotkey" 2>/dev/null; then
+        if ! launchctl asuser "$preferences_uid" sudo -u "$preferences_user" --set-home \
+          /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u; then
+          echo "warning: could not reload keyboard shortcuts; continuing" >&2
+        fi
+      else
         echo "warning: could not disable the Spotlight Command-Space shortcut; continuing" >&2
       fi
     fi

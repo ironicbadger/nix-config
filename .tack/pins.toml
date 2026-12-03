@@ -48,7 +48,7 @@ url = "github:nix-community/nixos-anywhere"
 follows = { nixpkgs = "nixpkgs" }
 
 [inputs.nixpkgs]
-url = "github:NixOS/nixpkgs/nixos-26.05"
+url = "github:NixOS/nixpkgs/nixos-26.11"
 
 [inputs.nixpkgs-darwin]
 url = "github:NixOS/nixpkgs/nixpkgs-unstable"

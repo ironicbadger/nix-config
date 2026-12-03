@@ -11,7 +11,7 @@
     "nix-darwin": "github:lnl7/nix-darwin",
     "nix-homebrew": "github:zhaofengli/nix-homebrew",
     "nixos-anywhere": "github:nix-community/nixos-anywhere",
-    "nixpkgs": "github:NixOS/nixpkgs/nixos-26.05",
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-darwin": "github:NixOS/nixpkgs/nixpkgs-unstable",
     "nixpkgs-unstable": "github:nixos/nixpkgs/nixos-unstable",
     "sops-nix": "github:Mic92/sops-nix",
@@ -136,9 +136,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9",
-    "narHash": "sha256-n1a5xx+EsopmJXtW7iCKm/ZdWxndx4FJT8ZFpGbvkXo=",
-    "lastModified": 1795963614,
+    "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
+    "narHash": "sha256-G8xrdE/SekvMGFcFUBT6yRhWtfuewfq9tCb70HiSy3k=",
+    "lastModified": 1796208495,
     "public": true
   },
   "nixpkgs-darwin": {
