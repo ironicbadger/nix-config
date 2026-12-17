@@ -7,6 +7,12 @@ build role=hostname flags="":
   scripts/darwin/build-system "{{role}}" {{flags}}
 
 [macos]
+test-menu-bar:
+  scripts/darwin/build-system nauvis
+  scripts/darwin/build-system aquilo
+  /usr/bin/python3 testing/darwin/menu-bar.py
+
+[macos]
 trace role=hostname: (build role "--show-trace")
 
 [macos]

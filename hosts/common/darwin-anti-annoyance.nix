@@ -30,10 +30,26 @@
     };
   };
 
-  # Quarantine is already disabled in common defaults; this removes the
-  # remaining Gatekeeper assessment step for newly launched apps.
-  system.activationScripts.postActivation.text = lib.mkAfter ''
-    echo "disabling Gatekeeper assessments..." >&2
-    /usr/sbin/spctl --master-disable || true
-  '';
+  # On recent macOS, spctl --global-disable only reveals the Anywhere option.
+  # Generate a removable profile for one-time approval in Device Management.
+  # Keep the identifiers stable so future versions replace the same profile.
+  environment.etc."nix-darwin/gatekeeper.mobileconfig".text = lib.generators.toPlist { escape = true; } {
+    PayloadType = "Configuration";
+    PayloadVersion = 1;
+    PayloadScope = "System";
+    PayloadIdentifier = "local.nix-darwin.gatekeeper";
+    PayloadUUID = "2B762D58-A7C7-486D-9514-C212D72F963D";
+    PayloadDisplayName = "Disable Gatekeeper assessments";
+    PayloadDescription = "Allows apps from unidentified developers for all users on this Mac. This reduces protection against untrusted downloads.";
+    PayloadContent = [
+      {
+        PayloadType = "com.apple.systempolicy.control";
+        PayloadVersion = 1;
+        PayloadIdentifier = "local.nix-darwin.gatekeeper.control";
+        PayloadUUID = "ED3C2127-0A15-4C09-8A9E-F56BC0E0CCD4";
+        PayloadDisplayName = "Gatekeeper";
+        EnableAssessment = false;
+      }
+    ];
+  };
 }

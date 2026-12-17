@@ -249,7 +249,7 @@ in
     NSGlobalDomain."com.apple.mouse.tapBehavior" = 1;
     NSGlobalDomain.NSWindowShouldDragOnGesture = true;
     NSGlobalDomain.NSAutomaticSpellingCorrectionEnabled = false;
-    LaunchServices.LSQuarantine = false; # disables "Are you sure?" for new apps
+    LaunchServices.LSQuarantine = false; # Request fewer first-open prompts. Gatekeeper is separate.
     loginwindow.GuestEnabled = false;
     finder.FXPreferredViewStyle = "Nlsv";
     # System Settings > Desktop & Dock > Click wallpaper to show desktop:

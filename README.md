@@ -71,6 +71,63 @@ Access and add or enable Terminal, Ghostty, and Visual Studio Code. Apple
 requires explicit user approval on an unmanaged Mac. Silent grants require an
 MDM-delivered PPPC profile.
 
+## Downloaded apps on nauvis
+
+The shared defaults already set `LSQuarantine = false`. Gatekeeper can still
+block apps from unidentified developers. On macOS 27.3, `spctl --global-disable`
+only reveals the Anywhere option in System Settings.
+
+For a persistent exception covering **all users and downloads on this Mac**,
+`just switch` generates a local, unsigned profile. Installing it disables
+Gatekeeper assessments and reduces protection against malicious downloads.
+To opt in once, run `open /etc/nix-darwin/gatekeeper.mobileconfig` after the
+switch. Review and install **Disable Gatekeeper assessments** under System
+Settings > General > Device Management. Verify with `spctl --status`.
+
+Nix manages the file only. To undo this, remove the installed profile in
+Device Management and check that `spctl --status` reports `assessments enabled`.
+
+## Menu bar on nauvis and aquilo
+
+Both hosts load `hosts/common/darwin-menu-bar.nix`. The iStat Menus 7
+settings in `data/menu-bar/istat.json` apply on every switch. The shared
+profile shows CPU temperature and Total Power under Sensors, a single
+Network item and Weather. Each Mac keeps its own licence, device identity
+and location. Check sensor availability when switching to different
+hardware. The post-switch snapshot in `data/menu-bar/aquilo.plist` manages
+Thaw only.
+
+Nix packages the pinned [NoLive](https://github.com/syscl/NoLive/releases)
+arm64 app and manages the `io.nolive.agent` user LaunchAgent on macOS 27.3 and later.
+It watches for new Protection Override clients and hides the numbered Live
+Activity and fallback icon. Other Live Activities and app permissions stay
+unchanged.
+
+After the first `just switch` on each Mac, run `nolive grant` as your normal
+user. Approve access to the Universal Access preferences file and the
+Control Center preferences folder. Run `nolive status` to check access and
+agent state. Skip `nolive install` because Nix already owns the agent.
+If a system update brings the icon back, check `nolive status` and
+`~/Library/Logs/NoLive.log` before renewing any missing grants. Home Manager
+links `~/Applications/NoLive.app` to the same bundle used by the CLI and agent
+so the upstream permission dialog can find it. A separate installation at
+`/Applications/NoLive.app` takes precedence in upstream's lookup.
+
+The fixed-output package in `pkgs/nolive/default.nix` keeps the upstream
+signature and pins the complete installed tree, including the CLI symlink.
+Routine Tack updates leave its store path unchanged. To upgrade deliberately,
+verify the release ZIP against upstream's SHA256SUMS, bump `version`, and
+update `hash` to the recursive hash of the prepared tree. The ZIP checksum
+and tree hash are different. A new upstream binary may need fresh grants.
+
+Run `just test-menu-bar` to build both systems, replay iStat writes twice
+against temporary plists and verify the signed app and LaunchAgent.
+This does not activate either system.
+
+The camera and microphone dots are separate. Apple only supports hiding
+them during full-screen use on a secondary external display, following a
+[one-time Recovery step](https://support.apple.com/en-us/118449).
+
 ## Common Commands
 
 The ShinyMac and LaunchBox modules are disabled in the shared Darwin configuration.

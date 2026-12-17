@@ -1,0 +1,186 @@
+{
+  "com.bjango.istatmenus": {
+    "BBRColorPickerRecentColors": [
+      "1.0000 0.0309 0.1503 1.0000"
+    ],
+    "BBRColorPickerRecentColors-menubar": [
+      "1.0000 0.0000 0.0943 1.0000",
+      "0.0866 0.9686 0.3502 1.0000",
+      "0.9686 0.5122 0.0000 1.0000"
+    ],
+    "BBRColorPickerTextFormat": 2,
+    "Setup.Shown": true
+  },
+  "com.bjango.istatmenus.menubar.7": {
+    "CPU": {
+      "Menu": {
+        "Graph": {
+          "Performance": {
+            "Color": "0.3843137254901961 0.7294117647058823 0.2745098039215687 1"
+          },
+          "Super": {
+            "Color": "1 0.03094744682312012 0.1502909963824663 1"
+          }
+        }
+      },
+      "Menubar": {
+        "Mode": {
+          "HistoryGraph": {
+            "Graph": {
+              "Background": {
+                "State": {
+                  "Light": 0
+                }
+              },
+              "Performance": {
+                "Light": {
+                  "Color": "0.3843137254901961 0.7294117647058823 0.2745098039215687 1"
+                }
+              },
+              "Super": {
+                "Light": {
+                  "Color": "1 0 0.09430000185966492 1"
+                }
+              }
+            },
+            "Width": 30
+          }
+        }
+      }
+    },
+    "Combined": {
+      "Menubar": {
+        "Items": []
+      }
+    },
+    "MenubarCurrentApperance": "Light",
+    "Migration": {
+      "CombinedPowerItems": true,
+      "Profiles": true
+    },
+    "Profiles": {
+      "Available": {
+        "identifier": "default"
+      },
+      "Settings": {
+        "default": {
+          "Battery": {
+            "Menubar": {
+              "DetailedState": 0,
+              "Enabled": 0
+            }
+          },
+          "CPU": {
+            "Menubar": {
+              "Enabled": 0,
+              "Items": [
+                {
+                  "source": 1,
+                  "type": 5
+                }
+              ]
+            }
+          },
+          "Combined": {
+            "Menubar": {
+              "Items": []
+            }
+          },
+          "Disks": {
+            "Menubar": {
+              "Enabled": 0
+            }
+          },
+          "Memory": {
+            "Menubar": {
+              "Enabled": 0
+            }
+          },
+          "Network": {
+            "Menubar": {
+              "Items": [
+                {
+                  "source": 6,
+                  "subtype": 7,
+                  "type": 7
+                }
+              ]
+            }
+          },
+          "Sensors": {
+            "Menubar": {
+              "Enabled": 1,
+              "Items": [
+                {
+                  "source": 7,
+                  "subtype": 7,
+                  "type": 7
+                }
+              ],
+              "Sensors": [
+                {
+                  "IsDefault": true,
+                  "ShowUnits": true,
+                  "key": "a37f0a9a58ada616aed32e5aff218c4e4affe40e",
+                  "name": "CPU",
+                  "source": 2,
+                  "type": 1
+                },
+                {
+                  "ShowUnits": true,
+                  "key": "52ca7f073fc14f94afbb9e70886ede2866f144ad",
+                  "name": "Total Power",
+                  "source": 1,
+                  "type": 5
+                }
+              ]
+            }
+          },
+          "Time": {
+            "Menubar": {}
+          },
+          "Weather": {
+            "Menubar": {
+              "Enabled": 1,
+              "Items": [
+                {
+                  "source": 11,
+                  "type": 8
+                },
+                {
+                  "source": 11,
+                  "subtype": 7,
+                  "type": 7,
+                  "useroptions": {
+                    "value1": "temperature",
+                    "value2": "humidity"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Sensors": {
+      "Global": {
+        "Degrees": {
+          "Format": 1
+        }
+      }
+    }
+  },
+  "com.bjango.istatmenus.status": {
+    "Item.Visibility": {
+      "Network": {
+        "state": 0
+      },
+      "Sensors": {
+        "state": 0
+      },
+      "Weather": {
+        "state": 0
+      }
+    }
+  }
+}

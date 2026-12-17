@@ -9,13 +9,6 @@ function run(argv) {
         data, $.NSPropertyListMutableContainers, null, null);
     if (!ObjC.unwrap(snapshot)) throw new Error("Cannot read menu-bar preferences: " + path);
 
-    // Aquilo's Thaw layout lists Sensors as visible, but its iStat profile disables it.
-    if (options.includes("--show-sensors")) {
-        const sensors = snapshot.objectForKey("com.bjango.istatmenus.menubar.7")
-            .valueForKeyPath("Profiles.Settings.default.Sensors.Menubar");
-        sensors.setObjectForKey($.NSNumber.numberWithInt(1), "Enabled");
-    }
-
     const pending = [];
     for (const domain of ObjC.deepUnwrap(snapshot.allKeys)) {
         const defaults = $.NSUserDefaults.alloc.initWithSuiteName(domain);
