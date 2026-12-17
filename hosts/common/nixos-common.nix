@@ -26,6 +26,8 @@ in
   };
 
   environment.systemPackages = with pkgs; [
+    dix
     net-tools
+    rom
   ];
 }

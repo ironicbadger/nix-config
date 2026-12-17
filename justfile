@@ -17,7 +17,7 @@ trace role=hostname: (build role "--show-trace")
 
 [macos]
 switch:
-  scripts/darwin/switch-system "{{hostname}}"
+  @scripts/darwin/switch-system "{{hostname}}"
 
 [linux]
 build role=hostname flags="":
@@ -28,10 +28,13 @@ trace role=hostname: (build role "--show-trace")
 
 [linux]
 switch:
-  scripts/nixos/switch-system "{{hostname}}"
+  @scripts/nixos/switch-system "{{hostname}}"
 
-update *PINS:
-  nix run .#tack -- update {{PINS}}
+update *PINS: (update-pins PINS)
+  @scripts/build-system "{{hostname}}" --diff
+
+update-pins *PINS:
+  @nix run .#tack -- update {{PINS}}
 
 ci *ARGS:
   scripts/ci {{ARGS}}
@@ -46,4 +49,4 @@ remote action host ip user="root" build_host="":
   scripts/nixos/remote-rebuild "{{action}}" "{{host}}" "{{ip}}" "{{user}}" "{{build_host}}"
 
 gc:
-  scripts/collect-garbage
+  @scripts/collect-garbage

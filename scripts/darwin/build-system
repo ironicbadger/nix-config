@@ -8,9 +8,5 @@ if [ "$role" = "proxmox-template" ]; then
   echo "Building proxmox-template."
   scripts/proxmox-template/build "$@"
 else
-  echo "Building nix-darwin config for ${role}."
-  nix --extra-experimental-features 'nix-command flakes' build \
-    ".#darwinConfigurations.${role}.system" \
-    --out-link "result-darwin-${role}" \
-    "$@"
+  exec scripts/build-system "$role" "$@"
 fi

@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-nix-collect-garbage -d
-nix-collect-garbage --delete-older-than 7d
-nix-store --gc
+echo "Removing old generations and collecting unused store paths"
+exec nix-collect-garbage --quiet -d

@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+host="${1:?expected a host name}"
+shift
+case "$(uname -s)" in
+  Darwin)
+    config="darwinConfigurations.$host"
+    target="$config.system"
+    result="./result-darwin-$host"
+    ;;
+  Linux)
+    config="nixosConfigurations.$host"
+    target="$config.config.system.build.toplevel"
+    result="./result-nixos-$host"
+    ;;
+  *)
+    echo "Unsupported platform" >&2
+    exit 1
+    ;;
+esac
+
+preview=false
+if [[ ${1:-} == --diff ]]; then
+  preview=true
+  shift
+fi
+
+# Bootstrap from the same pins on the first switch, before rom is on PATH.
+features='nix-command flakes'
+monitor=(rom)
+if ! command -v rom >/dev/null; then
+  monitor=(nix --extra-experimental-features "$features" run ".#$config.pkgs.rom" --)
+fi
+
+echo "Building $host"
+"${monitor[@]}" --icons=unicode --summary=table build ".#$target" -- \
+  --extra-experimental-features "$features" --out-link "$result" "$@"
+
+if "$preview" && [[ -d /run/current-system ]]; then
+  if [[ /run/current-system -ef "$result" ]]; then
+    echo "No system changes."
+  else
+    echo "Changes from the running system"
+    "$result/sw/bin/dix" diff /run/current-system "$result"
+  fi
+fi

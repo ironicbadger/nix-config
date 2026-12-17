@@ -155,13 +155,27 @@ working on machines without a cached archive; refresh the pin when that happens.
 
 ```sh
 just build              # build the current host
-just switch             # switch the current host
+just switch             # build, show package changes and switch
 just build HOST         # build a specific host
 just trace HOST         # build with --show-trace
-just update             # update all Tack pins
-just update nixpkgs     # update one pin
-just gc                 # collect garbage
+just update             # update Tack pins and preview the current host
+just update nixpkgs     # update one pin and preview the current host
+just update-pins        # update pins only, optionally naming specific pins
+just gc                 # delete old generations and collect unused paths
 ```
+
+`just update` and `just switch` use `rom` for build progress. Once the build
+succeeds, `dix` compares its packages and store size with `/run/current-system`.
+The first run gets `rom` from the host’s pinned Nix packages. Both tools are
+included in the resulting system.
+
+`just update` leaves the updated pins on disk and does not activate the build.
+Run `just switch` to apply it. Use `just update-pins` when working on a machine
+without a local host configuration or when you want to skip the build.
+
+`just gc` removes **all old generations** in the profiles it can manage, then
+prints the number of store paths deleted and space freed. It runs one quiet
+collection pass and still reports errors.
 
 Mac-specific helpers:
 

@@ -3,4 +3,5 @@ set -euo pipefail
 
 host="${1:-}"
 
+scripts/build-system "$host" --diff
 sudo nixos-rebuild switch --flake ".#${host}"

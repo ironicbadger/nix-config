@@ -43,6 +43,7 @@ in
     ## stable CLI
     pkgs.age
     pkgs.comma
+    pkgs.dix
     pkgs.hcloud
     pkgs.just
     inputs.tack.packages.${system}.default
@@ -51,6 +52,7 @@ in
     pkgs.nodejs
     pkgs.opentofu
     pkgs.pass
+    pkgs.rom
     pkgs.sops
     pkgs.turso-cli
     pkgs.yq
