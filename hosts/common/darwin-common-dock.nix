@@ -12,6 +12,7 @@
       "/Applications/Visual Studio Code.app"
       "/Applications/ChatGPT.app"
       "/Applications/Ghostty.app"
+      "/Applications/Nix Apps/Rex.app"
     ];
   };
 }

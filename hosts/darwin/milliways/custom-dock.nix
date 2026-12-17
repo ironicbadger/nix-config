@@ -15,6 +15,7 @@
       "/Applications/Linear.app"
       "/Applications/Roam.app"
       "/Applications/Ghostty.app"
+      "/Applications/Nix Apps/Rex.app"
     ];
   };
 }
